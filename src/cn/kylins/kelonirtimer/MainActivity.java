@@ -345,13 +345,14 @@ public class MainActivity extends Activity {
         timerCard.addView(timerActions);
         root.addView(timerCard);
 
-        // 8. Clean single-line feedback pill
+        // 8. Clean single-line feedback pill (tap to capture 1 IR frame for diagnostics)
         tvFeedback = new TextView(this);
         tvFeedback.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         tvFeedback.setTextColor(Color.parseColor("#64748B"));
         tvFeedback.setGravity(Gravity.CENTER);
         tvFeedback.setPadding(dp(12), dp(6), dp(12), dp(4));
         tvFeedback.setText("已就绪 · 科龙 23 字节原装协议");
+        tvFeedback.setOnClickListener(v -> captureOneDiagnosticFrame());
         root.addView(tvFeedback);
 
         IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
@@ -585,6 +586,21 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             setFeedback("USB 授权异常: " + e.getMessage());
         }
+    }
+
+    private void captureOneDiagnosticFrame() {
+        setFeedback("请 8 秒内用原装遥控器对着红外头按一下【屏显】...");
+        new Thread(() -> {
+            TiqiaaIrDriver.LearnResult res = TiqiaaIrDriver.learnIrSignal(this, 8000);
+            if (res.success && res.pulses != null) {
+                byte[] b = KelonIrProtocol.decodeKelon23Strict(res.pulses);
+                String hex = (b != null) ? KelonIrProtocol.bytesToHex(b) : KelonIrProtocol.tryDecodeKelonHex(res.pulses);
+                android.util.Log.i("KELON_DIAG", "CAPTURED: " + hex);
+                runOnUiThread(() -> setFeedback("捕获: " + hex));
+            } else {
+                runOnUiThread(() -> setFeedback(res.message));
+            }
+        }).start();
     }
 
     private void setFeedback(String msg) {

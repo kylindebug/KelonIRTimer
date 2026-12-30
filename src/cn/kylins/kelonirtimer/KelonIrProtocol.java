@@ -60,7 +60,7 @@ public class KelonIrProtocol {
     public static final int KEY_SWING_V = 0x07;
     public static final int KEY_SWING_H = 0x08;
     public static final int KEY_SUPER = 0x04;
-    public static final int KEY_DISPLAY = 0x18;
+    public static final int KEY_DISPLAY = 0x0E;
 
     // Timing constants (microseconds)
     private static final int HDR_MARK = 8900;
@@ -131,8 +131,8 @@ public class KelonIrProtocol {
         // B11: Super flag
         b[11] = (byte) ((st.superMode && st.powerOn) ? 0x40 : 0x00);
 
-        // B15: Display LED (0x80 = ON, 0x00 = OFF)
-        b[15] = (byte) (st.displayOn ? 0x80 : 0x00);
+        // B15: fixed 0x80 (Display toggle is triggered by B19 = 0x0E)
+        b[15] = (byte) 0x80;
 
         // B16: Vertical swing
         int vIdx = Math.max(0, Math.min(SWING_V_VALUES.length - 1, st.swingVIdx));
