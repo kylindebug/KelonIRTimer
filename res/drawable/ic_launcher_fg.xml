@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle IR signal arcs at top-right -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M62,28 A14,14 0 0,1 76,42" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#7DD3FC"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M64,21 A21,21 0 0,1 83,40" />
+
+    <!-- Minimalist AC indoor unit body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,38 L84,38 C87.3,38 90,40.7 90,44 L90,62 C90,65.3 87.3,68 84,68 L24,68 C20.7,68 18,65.3 18,62 L18,44 C18,40.7 20.7,38 24,38 Z" />
+
+    <!-- AC front louver vent slot -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M26,58 L82,58 C83.1,58 84,58.9 84,60 L84,62 C84,63.1 83.1,64 82,64 L26,64 C24.9,64 24,63.1 24,62 L24,60 C24,58.9 24.9,58 26,58 Z" />
+
+    <!-- Warm indicator pill on AC body -->
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M72,46 L81,46 C82.1,46 83,46.9 83,48 C83,49.1 82.1,50 81,50 L72,50 C70.9,50 70,49.1 70,48 C70,46.9 70.9,46 72,46 Z" />
+
+    <!-- Three smooth airflow waves below AC -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FDBA74"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M34,74 Q30,79 34,84" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FB923C"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,74 Q50,79 54,84" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FDBA74"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M74,74 Q70,79 74,84" />
+</vector>
