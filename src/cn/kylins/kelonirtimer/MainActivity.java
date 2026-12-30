@@ -278,9 +278,10 @@ public class MainActivity extends Activity {
             state.lastKey = KelonIrProtocol.KEY_SUPER;
             sendCurrentState(state.superMode ? "速冷热:开" : "速冷热:关");
         });
-        btnDisplay = makeChip("屏显开关", v -> {
+        btnDisplay = makeChip("屏显 · 开", v -> {
+            state.displayOn = !state.displayOn;
             state.lastKey = KelonIrProtocol.KEY_DISPLAY;
-            sendCurrentState("屏显");
+            sendCurrentState(state.displayOn ? "屏显:开" : "屏显:关");
         });
         featRow.addView(btnSwingH);
         featRow.addView(btnSuper);
@@ -458,7 +459,8 @@ public class MainActivity extends Activity {
         tvHeroMode.setText(pwrLabel);
         tvHeroTemp.setText(String.format(Locale.US, "%.1f°", state.getTempC()));
         tvHeroSub.setText("风速 " + FAN_NAMES[state.fan] + "  ·  " + SWING_V_LABELS[state.swingVIdx]
-                + (state.swingH ? "  ·  左右扫风" : ""));
+                + (state.swingH ? "  ·  左右扫风" : "")
+                + (state.displayOn ? "" : "  ·  屏显关"));
     }
 
     private void refreshChips() {
@@ -476,7 +478,8 @@ public class MainActivity extends Activity {
         styleChip(btnSwingH, state.swingH, accent);
         btnSuper.setText(state.superMode ? "速冷热 · 开" : "速冷热");
         styleChip(btnSuper, state.superMode, accent);
-        styleChip(btnDisplay, false, accent);
+        btnDisplay.setText(state.displayOn ? "屏显 · 开" : "屏显 · 关");
+        styleChip(btnDisplay, state.displayOn, accent);
     }
 
     private void refreshTimerUi() {
@@ -544,6 +547,7 @@ public class MainActivity extends Activity {
         state.swingVIdx = prefs.getInt("ac_swing_v", 0);
         state.swingH = prefs.getBoolean("ac_swing_h", false);
         state.superMode = prefs.getBoolean("ac_super", false);
+        state.displayOn = prefs.getBoolean("ac_display", true);
     }
 
     private void saveState() {
@@ -554,6 +558,7 @@ public class MainActivity extends Activity {
                 .putInt("ac_swing_v", state.swingVIdx)
                 .putBoolean("ac_swing_h", state.swingH)
                 .putBoolean("ac_super", state.superMode)
+                .putBoolean("ac_display", state.displayOn)
                 .apply();
     }
 

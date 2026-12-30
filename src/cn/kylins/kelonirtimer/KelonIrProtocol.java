@@ -78,6 +78,7 @@ public class KelonIrProtocol {
         public int swingVIdx = 0;      // 0 => 0x92 朝下吹
         public boolean swingH = false; // false => 0x65, true => 0x63
         public boolean superMode = false;
+        public boolean displayOn = true; // B15: 0x80 = Display ON, 0x00 = Display OFF
         public int lastKey = KEY_POWER;
 
         public float getTempC() {
@@ -130,8 +131,8 @@ public class KelonIrProtocol {
         // B11: Super flag
         b[11] = (byte) ((st.superMode && st.powerOn) ? 0x40 : 0x00);
 
-        // B15: fixed 0x80
-        b[15] = (byte) 0x80;
+        // B15: Display LED (0x80 = ON, 0x00 = OFF)
+        b[15] = (byte) (st.displayOn ? 0x80 : 0x00);
 
         // B16: Vertical swing
         int vIdx = Math.max(0, Math.min(SWING_V_VALUES.length - 1, st.swingVIdx));
