@@ -331,17 +331,17 @@ public class MainActivity extends Activity {
         t1.rightMargin = dp(6);
         btnToggleTimer.setLayoutParams(t1);
 
-        TextView btnTest5s = makePrimaryBtn("5秒测试", "#F1F5F9", "#334155", v -> {
+        TextView btnTest15s = makePrimaryBtn("15秒锁屏测试", "#F1F5F9", "#334155", v -> {
             saveState();
-            AlarmReceiver.scheduleTestAlarm(this, 5);
-            setFeedback("已设定 5 秒后自动触发定时开机测试");
+            AlarmReceiver.scheduleTestAlarm(this, 15);
+            setFeedback("已设定 15 秒后触发，请立即按电源键锁屏对准空调测试");
         });
         LinearLayout.LayoutParams t2 = new LinearLayout.LayoutParams(0, dp(44), 1);
         t2.leftMargin = dp(6);
-        btnTest5s.setLayoutParams(t2);
+        btnTest15s.setLayoutParams(t2);
 
         timerActions.addView(btnToggleTimer);
-        timerActions.addView(btnTest5s);
+        timerActions.addView(btnTest15s);
         timerCard.addView(timerActions);
         root.addView(timerCard);
 
@@ -363,6 +363,9 @@ public class MainActivity extends Activity {
         }
 
         refreshAllUi();
+        if (prefs.getBoolean("timer_enabled", false)) {
+            AlarmReceiver.scheduleDailyAlarm(this, prefs.getInt("timer_hour", 7), prefs.getInt("timer_minute", 0));
+        }
         String lastAlarm = prefs.getString("last_alarm_log", "");
         if (!lastAlarm.isEmpty()) setFeedback(lastAlarm);
 

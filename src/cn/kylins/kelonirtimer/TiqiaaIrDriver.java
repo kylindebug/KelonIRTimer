@@ -148,8 +148,13 @@ public class TiqiaaIrDriver {
                 return "错误: 红外脉冲数据过长 (" + irBytes.length + " bytes)";
             }
 
-            // 1. Poll / Idle ('L')
-            if (!sendCmd(context, conn, epOut, epIn, (byte) 'L', 500)) return "错误: 发送 Idle 命令失败";
+            // 1. Warmup polls: 3x Idle ('L') + brief settle delay so dongle wakes cleanly from USB Suspend
+            for (int p = 0; p < 3; p++) {
+                sendCmd(context, conn, epOut, epIn, (byte) 'L', 350);
+                if (p == 0) {
+                    try { Thread.sleep(50); } catch (InterruptedException ignored) {}
+                }
+            }
             // 2. Send mode ('S')
             if (!sendCmd(context, conn, epOut, epIn, (byte) 'S', 500)) return "错误: 发送 SendMode 命令失败";
             // 3. Send IR data ('D'), freqId = 0 (38000 Hz), wait up to 2000ms for full emission ACK!
